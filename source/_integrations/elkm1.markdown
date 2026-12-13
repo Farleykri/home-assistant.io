@@ -23,7 +23,7 @@ There is currently support for the following device types within Home Assistant:
 - **Light** - Elk-M1 lights (X10, Insteon, UPB) are represented as `light` entities
 - **Number** - Elk-M1 number and duration settings are represented as `number` entities
 - **Scene** - Elk-M1 tasks are represented as `scene` entities
-- **Sensor** - Elk-M1 counters, keypads, panel status, settings, and zones are represented as `sensor` entities
+- **Sensor** - Elk-M1 counters, keypads, panel status, area chime modes, settings, and zones are represented as `sensor` entities
 - **Switch** - Elk-M1 outputs are represented as `switch` entities
 - **Time** - Elk-M1 time settings are represented as `time` entities
 
@@ -34,6 +34,11 @@ The implementation follows the Elk Products ElkM1 "ASCII Protocol & Interface Sp
 The **System trouble** diagnostic binary sensor is on when the panel reports any active system trouble.
 Its `system_trouble_status` attribute contains the same details as the panel sensor.
 Refer to [System trouble status](#system-trouble-status) for the reported conditions.
+
+### Sensors
+
+Each area included in the integration provides a **Chime mode** sensor with these states: **Off**, **Chime**, **Voice**, and **Chime and voice**.
+Use the **Cycle chime** button on a keypad assigned to that area to change its mode.
 
 ## Prerequisites
 
