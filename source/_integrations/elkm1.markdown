@@ -19,6 +19,7 @@ There is currently support for the following device types within Home Assistant:
 
 - **Alarm control panel** - Elk-M1 areas (also known as partitions) are represented as `alarm_control_panel` entities
 - **Binary sensor** - Elk-M1 zones with 4 states (non-analog zones) are represented as `binary_sensor` entities. `Normal` state is `off` and any other state is `on`
+- **Button** - Elk-M1 keypad function keys, chime control, and trouble-beep silence are represented as `button` entities
 - **Climate** - Elk-M1 thermostats are represented as `climate` entities
 - **Light** - Elk-M1 lights (X10, Insteon, UPB) are represented as `light` entities
 - **Number** - Elk-M1 number and duration settings are represented as `number` entities
@@ -34,6 +35,20 @@ The implementation follows the Elk Products ElkM1 "ASCII Protocol & Interface Sp
 The **System trouble** diagnostic binary sensor is on when the panel reports any active system trouble.
 Its `system_trouble_status` attribute contains the same details as the panel sensor.
 Refer to [System trouble status](#system-trouble-status) for the reported conditions.
+
+### Buttons
+
+Each keypad included in the integration provides these buttons:
+
+- **Cycle chime**: Cycle through the panel's chime modes for the keypad's assigned area.
+- **Silence trouble beeps**: Silence keypad trouble beeping. This does not clear the underlying trouble condition.
+- **F1** through **F6**: Run the corresponding function programmed on the panel. These buttons are disabled by default.
+
+{% warning %}
+Function-key commands can activate fire, police, or medical alarms, depending on your panel's programming.
+These commands activate the function with a single press, even if the keypad is programmed to require a double press.
+Check each key's programmed function before enabling its button in Home Assistant.
+{% endwarning %}
 
 ### Sensors
 
