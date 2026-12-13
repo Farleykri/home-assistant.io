@@ -29,6 +29,12 @@ There is currently support for the following device types within Home Assistant:
 
 The implementation follows the Elk Products ElkM1 "ASCII Protocol & Interface Specification, Revision 1.84" document. This document can be found on the Internet.
 
+### Binary sensors
+
+The **System trouble** diagnostic binary sensor is on when the panel reports any active system trouble.
+Its `system_trouble_status` attribute contains the same details as the panel sensor.
+Refer to [System trouble status](#system-trouble-status) for the reported conditions.
+
 ## Prerequisites
 
 Before setting up the Elk-M1 integration, ensure your system meets these requirements:
