@@ -36,6 +36,16 @@ The **System trouble** diagnostic binary sensor is on when the panel reports any
 Its `system_trouble_status` attribute contains the same details as the panel sensor.
 Refer to [System trouble status](#system-trouble-status) for the reported conditions.
 
+The following diagnostic binary sensors report specific conditions:
+
+- **AC failure**: Reports a failure of the panel's AC power supply.
+- **Panel battery**: Reports a low panel backup battery.
+- **Transmitter battery**: Reports a low wireless transmitter battery.
+- **Lost transmitter**: Reports lost communication with a wireless transmitter.
+
+When active, the **Transmitter battery** and **Lost transmitter** sensors include a `zone` attribute for the zone currently reported by the panel.
+The panel reports a single zone for each of these conditions; this attribute is not a complete list of affected wireless devices.
+
 ### Buttons
 
 Each keypad included in the integration provides these buttons:
@@ -54,6 +64,11 @@ Check each key's programmed function before enabling its button in Home Assistan
 
 Each area included in the integration provides a **Chime mode** sensor with these states: **Off**, **Chime**, **Voice**, and **Chime and voice**.
 Use the **Cycle chime** button on a keypad assigned to that area to change its mode.
+
+Each included keypad also provides diagnostic sensors for its **F1 LED** through **F6 LED**.
+These report **Off**, **On**, or **Blinking**, and are disabled by default.
+Their state remains unknown until the panel reports the keypad's LED status.
+These sensors display status without pressing the corresponding function key.
 
 ## Prerequisites
 
