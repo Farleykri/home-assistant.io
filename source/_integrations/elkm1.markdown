@@ -460,6 +460,11 @@ The `event_data` contains the following:
 - `key_name`: The name of the key that was pressed.
 - `key`: The number of the key that was pressed.
 
+## Event log history
+
+Use the [Get event log](/actions/elkm1.get_event_log/) action to read stored events from the panel.
+It returns a page of historical entries without replaying them as live events or changing the current alarm state.
+
 {% include integrations/actions.md %}
 
 ## Debugging
